@@ -1,0 +1,12 @@
+
+{
+  "name": "P!NK Music",
+  "short_name": "P!NK Music",
+  "description": "Seu mundo musical em rosa e preto.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080808",
+  "theme_color": "#f4a6c8"
+}

@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100f13">
+  <meta name="description" content="P!NK Music - Sua música, seu espaço.">
+
+  <title>P!NK Music</title>
+
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+    :root {
+      --bg: #100f13;
+      --panel: #1b1920;
+      --panel2: #25212a;
+      --pink: #f3a6ce;
+      --pink2: #e77db5;
+      --text: #fff5fa;
+      --muted: #a99ca6;
+      --border: #39313b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 170px;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+    }
+
+    header {
+      padding: 25px 20px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--pink);
+    }
+
+    .install {
+      background: var(--pink);
+      color: #24151e;
+      border-radius: 20px;
+      padding: 9px 13px;
+      font-weight: bold;
+      display: none;
+    }
+
+    main {
+      padding: 10px 18px;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #382434, #211923);
+      border: 1px solid #55384b;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .hero small {
+      color: var(--pink);
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .hero h1 {
+      font-size: 29px;
+      margin: 12px 0 8px;
+    }
+
+    .hero p {
+      color: #d0bdca;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .search {
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: white;
+      border-radius: 18px;
+      padding: 15px;
+      outline: none;
+      margin-bottom: 18px;
+    }
+
+    .search:focus {
+      border-color: var(--pink);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 9px;
+      overflow-x: auto;
+      padding-bottom: 17px;
+    }
+
+    .tab {
+      background: var(--panel);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 10px 16px;
+      white-space: nowrap;
+    }
+
+    .tab.active {
+      background: var(--pink);
+      color: #24151e;
+      font-weight: bold;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 15px 0;
+    }
+
+    .section-title h2 {
+      font-size: 19px;
+    }
+
+    .section-title button {
+      background: transparent;
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    .song-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .song {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel);
+      border: 1px solid transparent;
+      border-radius: 17px;
+      padding: 12px;
+    }
+
+    .song.playing {
+      border-color: var(--pink);
+      background: #2a202b;
+    }
+
+    .cover {
+      width: 49px;
+      height: 49px;
+      flex-shrink: 0;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #e77db5, #75415f);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-info strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .song-info small {
+      color: var(--muted);
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+
+    .song-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: transparent;
+      color: var(--muted);
+      font-size: 20px;
+      padding: 5px;
+    }
+
+    .icon-btn.favorite {
+      color: var(--pink);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .primary {
+      background: var(--pink);
+      color: #24151e;
+      border-radius: 20px;
+      padding: 12px 17px;
+      font-weight: bold;
+    }
+
+    .secondary {
+      background: var(--panel2);
+      color: var(--pink);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 15px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+
+    .playlist {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 17px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .playlist strong {
+      color: var(--pink);
+    }
+
+    .player {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #1b1720;
+      border-top: 1px solid var(--border);
+      padding: 13px 17px 20px;
+      z-index: 10;
+    }
+
+    .player-inner {
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .now-playing {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .now-playing .cover {
+      width: 45px;
+      height: 45px;
+    }
+
+    .now-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .now-info strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .now-info small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .progress {
+      width: 100%;
+      accent-color: var(--pink);
+      margin: 12px 0 2px;
+    }
+
+    .time {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 27px;
+      margin-top: 8px;
+    }
+
+    .controls button {
+      color: var(--pink);
+      background: transparent;
+      font-size: 23px;
+    }
+
+    .controls .play {
+      width: 47px;
+      height: 47px;
+      background: var(--pink);
+      color: #24151e;
+      border-radius: 50%;
+      font-size: 21px;
+    }
+
+    .controls .selected {
+      color: white;
+      text-shadow: 0 0 8px var(--pink);
+    }
+
+    .volume {
+      width: 85px;
+      accent-color: var(--pink);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .youtube {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #29202a;
+      color: var(--pink);
+      padding: 15px;
+      border-radius: 17px;
+      margin-top: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .note {
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 700px) {
+      main {
+        padding-top: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">P!NK <span>Music</span></div>
+  <button id="installBtn" class="install">Instalar</button>
+</header>
+
+<main>
+
+  <section class="hero">
+    <small>YOUR MUSIC. YOUR SPACE.</small>
+    <h1>Bem-vinda ao P!NK Music.</h1>
+    <p>Suas músicas, suas playlists e seu próprio universo musical.</p>
+  </section>
+
+  <input
+    id="search"
+    class="search"
+    type="search"
+    placeholder="Pesquisar músicas..."
+  >
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="all">Todas</button>
+    <button class="tab" data-tab="favorites">Favoritas</button>
+    <button class="tab" data-tab="playlists">Playlists</button>
+  </nav>
+
+  <section id="librarySection">
+    <div class="section-title">
+      <h2 id="listTitle">Minha biblioteca</h2>
+      <button id="importBtn">＋ Adicionar</button>
+    </div>
+
+    <input
+      id="fileInput"
+      type="file"
+      accept="audio/*"
+      multiple
+      class="hidden"
+    >
+
+    <div id="songList" class="song-list"></div>
+  </section>
+
+  <section id="playlistSection" class="hidden">
+    <div class="section-title">
+      <h2>Minhas playlists</h2>
+      <button id="createPlaylist">＋ Criar</button>
+    </div>
+    <div id="playlistList"></div>
+    <div id="playlistSongs" class="song-list"></div>
+  </section>
+
+  <a
+    class="youtube"
+    href="https://music.youtube.com/"
+    target="_blank"
+    rel="noopener"
+  >
+    ▶ Abrir YouTube Music
+  </a>
+
+  <p class="note">
+    O YouTube Music abre separadamente. O P!NK Music não solicita sua senha.
+  </p>
+
+</main>
+
+<section class="player">
+  <div class="player-inner">
+
+    <div class="now-playing">
+      <div class="cover">♫</div>
+      <div class="now-info">
+        <strong id="currentTitle">Nenhuma música</strong>
+        <small id="currentArtist">Escolha uma música</small>
+      </div>
+      <input
+        id="volume"
+        class="volume"
+        type="range"
+        min="0"
+        max="1"
+        step="0.05"
+        value="1"
+        aria-label="Volume"
+      >
+    </div>
+
+    <input
+      id="progress"
+      class="progress"
+      type="range"
+      min="0"
+      max="100"
+      value="0"
+    >
+
+    <div class="time">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="shuffleBtn" title="Aleatório">⤨</button>
+      <button id="previousBtn" title="Anterior">⏮</button>
+      <button id="playBtn" class="play" title="Reproduzir">▶</button>
+      <button id="nextBtn" title="Próxima">⏭</button>
+      <button id="repeatBtn" title="Repetir">↻</button>
+    </div>
+
+  </div>
+</section>
+
+<audio id="audio"></audio>
+
+<script>
+"use strict";
+
+const DB_NAME = "PinkMusicDatabase";
+const DB_VERSION = 1;
+
+let db;
+let songs = [];
+let playlists = [];
+let favorites = [];
+let currentId = null;
+let queue = [];
+let activeTab = "all";
+let currentPlaylistId = null;
+let shuffleMode = false;
+let repeatMode = 0;
+let deferredInstallPrompt = null;
+
+const audio = document.getElementById("audio");
+
+const $ = id => document.getElementById(id);
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = event => {
+      const database = event.target.result;
+
+      if (!database.objectStoreNames.contains("songs")) {
+        database.createObjectStore("songs", {
+          keyPath: "id"
+        });
+      }
+
+      if (!database.objectStoreNames.contains("settings")) {
+        database.createObjectStore("settings", {
+          keyPath: "key"
+        });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function transaction(store, mode = "readonly") {
+  return db.transaction(store, mode).objectStore(store);
+}
+
+function getAll(store) {
+  return new Promise((resolve, reject) => {
+    const request = transaction(store).getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function saveItem(store, item) {
+  return new Promise((resolve, reject) => {
+    const request = transaction(store, "readwrite").put(item);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function deleteItem(store, key) {
+  return new Promise((resolve, reject) => {
+    const request = transaction(store, "readwrite").delete(key);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+function makeId() {
+  return crypto.randomUUID
+    ? crypto.randomUUID()
+    : Date.now().toString(36) + Math.random().toString(36).slice(2);
+}
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return minutes + ":" + String(secs).padStart(2, "0");
+}
+
+async function loadData() {
+  songs = await getAll("songs");
+
+  const settings = await getAll("settings");
+
+  const favoriteData = settings.find(item => item.key === "favorites");
+  const playlistData = settings.find(item => item.key === "playlists");
+
+  favorites = favoriteData?.value || [];
+  playlists = playlistData?.value || [];
+
+  render();
+}
+
+async function importSongs(files) {
+  for (const file of files) {
+    if (!file.type.startsWith("audio/")) continue;
+
+    const song = {
+      id: makeId(),
+      title: file.name.replace(/\.[^/.]+$/, ""),
+      artist: "Arquivo local",
+      blob: file,
+      addedAt: Date.now()
+    };
+
+    await saveItem("songs", song);
+  }
+
+  await loadData();
+}
+
+function getVisibleSongs() {
+  const search = $("search").value.toLowerCase().trim();
+
+  let result = [...songs];
+
+  if (activeTab === "favorites") {
+    result = result.filter(song => favorites.includes(song.id));
+  }
+
+  if (currentPlaylistId && activeTab === "playlists") {
+    const playlist = playlists.find(
+      item => item.id === currentPlaylistId
+    );
+
+    result = result.filter(
+      song => playlist?.songs.includes(song.id)
+    );
+  }
+
+  if (search) {
+    result = result.filter(song =>
+      song.title.toLowerCase().includes(search)
+    );
+  }
+
+  return result;
+}
+
+function render() {
+  $("songList").innerHTML = "";
+
+  const visible = getVisibleSongs();
+
+  $("listTitle").textContent =
+    activeTab === "favorites"
+      ? "Músicas favoritas"
+      : "Minha biblioteca";
+
+  if (activeTab === "playlists") {
+    $("librarySection").classList.add("hidden");
+    $("playlistSection").classList.remove("hidden");
+    renderPlaylists();
+    return;
+  }
+
+  $("librarySection").classList.remove("hidden");
+  $("playlistSection").classList.add("hidden");
+
+  if (!visible.length) {
+    $("songList").innerHTML = `
+      <div class="empty">
+        <div style="font-size:35px">♫</div>
+        <p>Nenhuma música por aqui ainda.</p>
+        <p>Adicione arquivos de áudio do seu celular.</p>
+      </div>
+    `;
+    return;
+  }
+
+  visible.forEach(song => {
+    $("songList").appendChild(createSongElement(song));
+  });
+}
+
+function createSongElement(song) {
+  const element = document.createElement("div");
+  element.className = "song";
+
+  if (song.id === currentId) {
+    element.classList.add("playing");
+  }
+
+  const cover = document.createElement("div");
+  cover.className = "cover";
+  cover.textContent = "♫";
+
+  const info = document.createElement("div");
+  info.className = "song-info";
+
+  const title = document.createElement("strong");
+  title.textContent = song.title;
+
+  const artist = document.createElement("small");
+  artist.textContent = song.artist || "Arquivo local";
+
+  info.append(title, artist);
+
+  const actions = document.createElement("div");
+  actions.className = "song-actions";
+
+  const favorite = document.createElement("button");
+  favorite.className = "icon-btn";
+  favorite.textContent = favorites.includes(song.id) ? "♥" : "♡";
+
+  if (favorites.includes(song.id)) {
+    favorite.classList.add("favorite");
+  }
+
+  favorite.onclick = event => {
+    event.stopPropagation();
+    toggleFavorite(song.id);
+  };
+
+  const menu = document.createElement("button");
+  menu.className = "icon-btn";
+  menu.textContent = "⋮";
+
+  menu.onclick = event => {
+    event.stopPropagation();
+
+    const choice = prompt(
+      "Digite 1 para adicionar a uma playlist ou 2 para remover a música."
+    );
+
+    if (choice === "1") addToPlaylist(song.id);
+    if (choice === "2") removeSong(song.id);
+  };
+
+  actions.append(favorite, menu);
+  element.append(cover, info, actions);
+
+  element.onclick = () => playSong(song.id);
+
+  return element;
+}
+
+async function toggleFavorite(id) {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(item => item !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  await saveItem("settings", {
+    key: "favorites",
+    value: favorites
+  });
+
+  render();
+}
+
+async function removeSong(id) {
+  if (!confirm("Remover esta música da biblioteca?")) return;
+
+  await deleteItem("songs", id);
+
+  favorites = favorites.filter(item => item !== id);
+
+  playlists.forEach(playlist => {
+    playlist.songs = playlist.songs.filter(item => item !== id);
+  });
+
+  await saveItem("settings", {
+    key: "favorites",
+    value: favorites
+  });
+
+  await saveItem("settings", {
+    key: "playlists",
+    value: playlists
+  });
+
+  if (currentId === id) {
+    audio.pause();
+    audio.removeAttribute("src");
+    currentId = null;
+    updatePlayer();
+  }
+
+  await loadData();
+}
+
+async function createPlaylist() {
+  const name = prompt("Qual será o nome da playlist?");
+
+  if (!name || !name.trim()) return;
+
+  playlists.push({
+    id: makeId(),
+    name: name.trim(),
+    songs: []
+  });
+
+  await saveItem("settings", {
+    key: "playlists",
+    value: playlists
+  });
+
+  renderPlaylists();
+}
+
+function renderPlaylists() {
+  $("playlistList").innerHTML = "";
+  $("playlistSongs").innerHTML = "";
+
+  playlists.forEach(playlist => {
+    const item = document.createElement("div");
+    item.className = "playlist";
+
+    const info = document.createElement("div");
+    info.innerHTML = "";
+
+    const title = document.createElement("strong");
+    title.textContent = "♫ " + playlist.name;
+
+    const count = document.createElement("small");
+    count.style.display = "block";
+    count.style.color = "#a99ca6";
+    count.textContent = playlist.songs.length + " músicas";
+
+    info.append(title, count);
+
+    const buttons = document.createElement("div");
+
+    const open = document.createElement("button");
+    open.className = "secondary";
+    open.textContent = "Abrir";
+    open.onclick = () => openPlaylist(playlist.id);
+
+    const remove = document.createElement("button");
+    remove.className = "icon-btn";
+    remove.textContent = "×";
+    remove.onclick = () => deletePlaylist(playlist.id);
+
+    buttons.append(open, remove);
+    item.append(info, buttons);
+
+    $("playlistList").append(item);
+  });
+}
+
+function openPlaylist(id) {
+  currentPlaylistId = id;
+
+  const playlist = playlists.find(item => item.id === id);
+  if (!playlist) return;
+
+  $("playlistSongs").innerHTML = "";
+
+  const back = document.createElement("button");
+  back.className = "secondary";
+  back.textContent = "← Voltar às playlists";
+  back.style.marginBottom = "12px";
+  back.onclick = () => {
+    currentPlaylistId = null;
+    renderPlaylists();
+  };
+
+  $("playlistSongs").append(back);
+
+  const playAll = document.createElement("button");
+  playAll.className = "primary";
+  playAll.textContent = "▶ Tocar playlist";
+  playAll.style.marginBottom = "12px";
+
+  playAll.onclick = () => {
+    const list = playlist.songs
+      .map(id => songs.find(song => song.id === id))
+      .filter(Boolean);
+
+    queue = list.map(song => song.id);
+
+    if (queue.length) playSong(queue[0]);
+  };
+
+  $("playlistSongs").append(playAll);
+
+  playlist.songs.forEach(id => {
+    const song = songs.find(item => item.id === id);
+
+    if (song) {
+      $("playlistSongs").append(createSongElement(song));
+    }
+  });
+
+  $("playlistList").innerHTML = "";
+}
+
+async function deletePlaylist(id) {
+  if (!confirm("Excluir esta playlist?")) return;
+
+  playlists = playlists.filter(item => item.id !== id);
+
+  await saveItem("settings", {
+    key: "playlists",
+    value: playlists
+  });
+
+  currentPlaylistId = null;
+  renderPlaylists();
+}
+
+async function addToPlaylist(songId) {
+  if (!playlists.length) {
+    alert("Crie uma playlist primeiro!");
+    return;
+  }
+
+  const options = playlists
+    .map((playlist, index) => `${index + 1}. ${playlist.name}`)
+    .join("\n");
+
+  const answer = prompt(
+    "Digite o número da playlist:\n" + options
+  );
+
+  const index = Number(answer) - 1;
+  const playlist = playlists[index];
+
+  if (!playlist) return;
+
+  if (!playlist.songs.includes(songId)) {
+    playlist.songs.push(songId);
+  }
+
+  await saveItem("settings", {
+    key: "playlists",
+    value: playlists
+  });
+
+  alert("Música adicionada!");
+}
+
+async function playSong(id) {
+  const song = songs
